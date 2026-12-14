@@ -24,6 +24,12 @@
    "noindex": true
   },
   {
+   "path": "claude/11f3a76965.html",
+   "title": "ממצאים בדף חנוכה",
+   "description": "",
+   "noindex": true
+  },
+  {
    "path": "claude/1f7f1b4b51.html",
    "title": "ספקות בסיווג – מיון הרב רימון",
    "description": "",
@@ -74,6 +80,12 @@
   {
    "path": "claude/8baae95465.html",
    "title": "דוח מחשבי בית הספר",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/af7c617e27.html",
+   "title": "תמונות מסומנות לבדיקה 7.12",
    "description": "",
    "noindex": true
   },
@@ -132,8 +144,8 @@
    "noindex": true
   }
  ],
- "n_pages": 21,
+ "n_pages": 23,
  "lastmod": "2026-12-14",
- "source": "196cc54c0be72315324e505ebee308cf7c79ed14",
+ "source": "60f6bab9e46dfe869ba7d5229ec33eb4d442c021",
  "context": "dc93f74d588f8f25"
 }
