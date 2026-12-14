@@ -1,0 +1,25 @@
+{
+ "slug": "pc-reports",
+ "url": "https://www.kol-toda.co.il/pc-reports/",
+ "repo": "yudataub/pc-reports",
+ "title": "דוחות המחשב שלי",
+ "counts": {},
+ "pages": [
+  {
+   "path": "index.html",
+   "title": "דוחות המחשב שלי",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "tasks.html",
+   "title": "המשימות שרצות במחשב שלי",
+   "description": "",
+   "noindex": true
+  }
+ ],
+ "n_pages": 2,
+ "lastmod": "2026-12-14",
+ "source": "e57d3fadec32b867ca5863ce9910716116618816",
+ "context": "dc93f74d588f8f25"
+}
