@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מי חיבר את הספר?</title>
+<meta name="description" content="משחק ספרי ישראל: מי חיבר את הכוזרי, את תורת הבית, את מסילת ישרים? כ־130 ספרים מהגאונים, מהראשונים ומהאחרונים.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe1; --paper:#fffaf0; --ink:#2b2118; --muted:#7a6a55; --gold:#b8862b; --gold2:#e2b75a;
+  --wine:#7b2d26; --green:#2e7d4f; --red:#b3362c; --line:#e4d6bb; --shadow:0 6px 22px rgba(80,50,10,.13);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,Arial,sans-serif;min-height:100vh;
+  background-image:radial-gradient(circle at 20% 0%,#fff6dc 0,transparent 45%),radial-gradient(circle at 100% 100%,#ecdcbc 0,transparent 50%)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 30px}
+header{text-align:center;padding:10px 0 6px}
+.heroimg{width:100%;max-height:220px;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);display:block}
+body.playing .heroimg{display:none}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(32px,7vw,50px);margin:6px 0 2px;color:var(--wine)}
+.sub{color:var(--muted);font-size:17px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;margin:16px 0}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px 12px;cursor:pointer;text-align:center;font:inherit;color:inherit;transition:.15s}
+.mode:hover{border-color:var(--gold);transform:translateY(-2px)}
+.mode b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--wine)}
+.mode span{font-size:14px;color:var(--muted)}
+.mode .ic{font-size:30px;display:block;margin-bottom:4px}
+.best{font-size:13px;color:var(--gold);font-weight:600;margin-top:4px;display:block}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--wine);color:#fff;border:0;border-radius:12px;padding:11px 22px;font:600 17px Heebo,sans-serif;cursor:pointer}
+.btn.light{background:#fff;color:var(--wine);border:2px solid var(--wine)}
+.btn:hover{filter:brightness(1.1)}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--muted);font-size:15px}
+.hud .score{color:var(--wine);font-size:20px}
+.bar{height:8px;background:#eadfc8;border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .4s}
+.q{text-align:center;padding:14px 0 6px}
+.q small{color:var(--muted);font-size:16px}
+.q .book{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(28px,6.5vw,42px);color:var(--ink);margin:6px 0;line-height:1.25}
+.q .book::before,.q .book::after{content:"📜";font-size:.6em;margin:0 10px;vertical-align:middle}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 16px;font:600 19px Heebo,sans-serif;color:var(--ink);cursor:pointer;text-align:right;transition:.12s}
+.opt:hover:not([disabled]){border-color:var(--gold);background:#fffdf6}
+.opt.ok{background:#e3f4e8;border-color:var(--green);color:#1d5535}
+.opt.bad{background:#fbe4e1;border-color:var(--red);color:#7d211a}
+.opt[disabled]{cursor:default}
+.fact{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fbf3df;border-right:5px solid var(--gold);font-size:16px;display:none;line-height:1.6}
+.fact.show{display:block}
+.praise{text-align:center;font-weight:800;font-size:20px;min-height:30px;margin-top:10px}
+.praise.g{color:var(--green)} .praise.r{color:var(--red)}
+.streak{display:inline-block;background:var(--gold);color:#fff;border-radius:20px;padding:2px 10px;font-size:14px;margin-right:6px}
+.end{text-align:center}
+.end .big{font-family:"Frank Ruhl Libre",serif;font-size:56px;font-weight:900;color:var(--wine);margin:6px 0}
+.stars{font-size:38px;letter-spacing:6px}
+.review{text-align:right;margin-top:14px;font-size:15px}
+.review li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:#f3e6c8;position:sticky;top:0}
+td.i{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font:600 14px Heebo,sans-serif}
+.tab.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+#search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:16px Heebo,sans-serif;margin-bottom:10px}
+.hidden{display:none!important}
+.sig{margin-top:26px;background:linear-gradient(135deg,#7b2d26,#a2492f);color:#fff;border-radius:16px;padding:16px 18px;text-align:center;line-height:1.8;font-size:16px}
+.sig a{color:#ffe7a8;font-weight:700}
+.mute{position:fixed;top:10px;left:10px;background:#fff;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;font-size:19px;cursor:pointer;box-shadow:var(--shadow)}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (max-width:520px){.modes{grid-template-columns:1fr}.opt{font-size:17px}}
+</style>
+<meta property="og:title" content="מי חיבר את הספר?">
+<meta property="og:description" content="משחק ספרי ישראל: מי חיבר את הכוזרי, את תורת הבית, את מסילת ישרים? כ־130 ספרים מהגאונים, מהראשונים ומהאחרונים.">
+<meta property="og:image" content="https://www.kol-toda.co.il/pc-reports/og/sr-pc-reports-claude-d2a3d354be.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kol-toda.co.il/pc-reports/claude/d2a3d354be.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="הקול החמישי – יהודה טאוב">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.kol-toda.co.il/a.js"></script>
+</head>
+<body><div style="font:14px Segoe UI,Arial;margin:10px 16px"><a href="index.html">← לכל הדוחות של Claude</a></div>
+<button class="mute" id="mute" title="צליל">🔊</button>
+<canvas id="fx"></canvas>
+<div class="wrap">
+<header>
+  <img class="heroimg" src="img/hero.webp" width="1200" height="675" alt="ספר פתוח, עט ונר בספרייה עתיקה">
+  <h1>מי חיבר את הספר?</h1>
+  <p class="sub">ספרי הגאונים, הראשונים והאחרונים – ומי כתב אותם</p>
+</header>
+
+<!-- תפריט -->
+<section id="menu">
+  <div class="card">
+    <div class="modes" id="modes"></div>
+  </div>
+  <div class="row">
+    <button class="btn light" id="toLearn">📖 לפני המשחק – לומדים את הרשימה</button>
+  </div>
+  <p style="text-align:center;margin-top:16px;font-size:15px">עוד משחק: <a href="../mi-lifnei-mi/" style="color:var(--wine);font-weight:700">מי לפני מי? – תנאים ואמוראים</a> · <a href="../" style="color:var(--wine);font-weight:700">ציר הדורות</a></p>
+</section>
+
+<!-- משחק -->
+<section id="game" class="hidden">
+  <div class="card">
+    <div class="hud"><span id="qnum"></span><span id="streak"></span><span class="score" id="score">0</span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="q"><small id="qlabel"></small><div class="book" id="qtext"></div></div>
+    <div class="opts" id="opts"></div>
+    <div class="praise" id="praise"></div>
+    <div class="fact" id="fact"></div>
+    <div class="row" style="margin-top:14px"><button class="btn hidden" id="next">הלאה ←</button></div>
+  </div>
+  <div class="row"><button class="btn light" id="quit">חזרה לתפריט</button></div>
+</section>
+
+<!-- סיום -->
+<section id="end" class="hidden">
+  <div class="card end">
+    <div class="stars" id="stars"></div>
+    <div class="big" id="final"></div>
+    <div id="endmsg" style="font-size:19px;font-weight:600"></div>
+    <div class="review" id="review"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="again">עוד סיבוב</button>
+      <button class="btn light" id="home">לתפריט</button>
+    </div>
+  </div>
+</section>
+
+<!-- לימוד -->
+<section id="learn" class="hidden">
+  <div class="card">
+    <div class="tabs" id="ltabs"></div>
+    <input id="search" placeholder="חיפוש ספר או מחבר…">
+    <table><thead><tr><th>הספר</th><th>המחבר</th></tr></thead><tbody id="ltable"></tbody></table>
+  </div>
+  <div class="row"><button class="btn" id="learnBack">לתפריט ולמשחק</button></div>
+</section>
+
+<div class="sig">
+  📚 עוד חומרי לימוד על גדולי ישראל – חינם, במאגר הקול החמישי:
+  <a href="https://www.kol-toda.co.il/gedolim/">https://www.kol-toda.co.il/gedolim/</a><br>
+  המאגר המלא: <a href="https://www.kol-toda.co.il/">https://www.kol-toda.co.il/</a>
+</div>
+</div>
+
+<script>
+// ---------- המחברים: [מזהה, שם, מקום ותקופה, ראשון/אחרון] ----------
+const AUTHORS = [
+ ["rasag","רב סעדיה גאון","בבל, המאה ה־10","r"],
+ ["achai","רב אחאי גאון","בבל, המאה ה־8","r"],
+ ["kayara","רבי שמעון קיירא","בבל, המאה ה־9","r"],
+ ["chovot","רבנו בחיי אבן פקודה","ספרד, המאה ה־11","r"],
+ ["ribag","רבי שלמה אבן גבירול","ספרד, המאה ה־11","r"],
+ ["rif","רבי יצחק אלפסי (הרי״ף)","צפון אפריקה וספרד, המאה ה־11","r"],
+ ["aruch","רבי נתן מרומי","איטליה, המאה ה־11","r"],
+ ["rihal","רבי יהודה הלוי","ספרד, המאה ה־12","r"],
+ ["rambam","הרמב״ם – רבי משה בן מימון","ספרד ומצרים, המאה ה־12","r"],
+ ["razah","רבי זרחיה הלוי","פרובנס, המאה ה־12","r"],
+ ["eshkol","רבי אברהם בן יצחק מנרבונה","פרובנס, המאה ה־12","r"],
+ ["ittur","רבי יצחק בן אבא מרי","פרובנס, המאה ה־12","r"],
+ ["manhig","רבי אברהם בן נתן הירחי","פרובנס וספרד, ראשית המאה ה־13","r"],
+ ["chasid","רבי יהודה החסיד","אשכנז, המאה ה־12","r"],
+ ["rokeach","רבי אלעזר מגרמייזא","אשכנז, המאה ה־13","r"],
+ ["yereim","רבי אליעזר ממיץ","צרפת, המאה ה־12","r"],
+ ["truma","רבי ברוך בן יצחק","צרפת, סוף המאה ה־12","r"],
+ ["oz","רבי יצחק בן משה מווינה","אשכנז, המאה ה־13","r"],
+ ["smag","רבי משה מקוצי","צרפת, המאה ה־13","r"],
+ ["smak","רבי יצחק מקורביל","צרפת, המאה ה־13","r"],
+ ["ramban","הרמב״ן – רבי משה בן נחמן","ספרד וארץ ישראל, המאה ה־13","r"],
+ ["yona","רבנו יונה גירונדי","ספרד, המאה ה־13","r"],
+ ["rashba","הרשב״א – רבי שלמה בן אדרת","ספרד, המאה ה־13","r"],
+ ["raah","הרא״ה – רבי אהרן הלוי","ספרד, המאה ה־13","r"],
+ ["rosh","הרא״ש – רבנו אשר בן יחיאל","אשכנז וספרד, המאה ה־13–14","r"],
+ ["tur","רבי יעקב בן הרא״ש (בעל הטורים)","ספרד, המאה ה־14","r"],
+ ["bachye","רבנו בחיי בן אשר","ספרד, סוף המאה ה־13","r"],
+ ["meiri","רבי מנחם המאירי","פרובנס, המאה ה־13","r"],
+ ["maalot","רבי יחיאל בן יקותיאל מרומי","איטליה, המאה ה־13","r"],
+ ["gikatilla","רבי יוסף ג׳יקטיליה","ספרד, המאה ה־13","r"],
+ ["abudarham","רבי דוד אבודרהם","ספרד, המאה ה־14","r"],
+ ["ran","הר״ן – רבנו נסים מגירונה","ספרד, המאה ה־14","r"],
+ ["magid","רבי וידאל די טולושא","ספרד, המאה ה־14","r"],
+ ["aboab","רבי יצחק אבוהב","ספרד, המאה ה־14","r"],
+ ["crescas","רבי חסדאי קרשקש","ספרד, המאה ה־14","r"],
+ ["tashbetz","רבי שמעון בן צמח דוראן","ספרד ואלג׳יר, המאה ה־14–15","r"],
+ ["albo","רבי יוסף אלבו","ספרד, המאה ה־15","r"],
+ ["arama","רבי יצחק עראמה","ספרד, המאה ה־15","r"],
+ ["habiba","רבי יוסף חביבא","ספרד, המאה ה־15","r"],
+ ["habib","רבי יעקב אבן חביב","ספרד ושאלוניקי, המאה ה־15–16","r"],
+ // אחרונים
+ ["karo","מרן רבי יוסף קארו","צפת, המאה ה־16","a"],
+ ["rema","הרמ״א – רבי משה איסרליש","פולין, המאה ה־16","a"],
+ ["maharshal","המהרש״ל – רבי שלמה לוריא","פולין, המאה ה־16","a"],
+ ["shitah","רבי בצלאל אשכנזי","מצרים וארץ ישראל, המאה ה־16","a"],
+ ["ramak","הרמ״ק – רבי משה קורדובירו","צפת, המאה ה־16","a"],
+ ["vidas","רבי אליהו די וידאש","צפת, המאה ה־16","a"],
+ ["vital","רבי חיים ויטאל","צפת, המאה ה־16","a"],
+ ["azkari","רבי אלעזר אזכרי","צפת, המאה ה־16","a"],
+ ["kli","רבי שלמה אפרים מלונטשיץ","פולין ופראג, המאה ה־16–17","a"],
+ ["maharal","המהר״ל מפראג – רבי יהודה ליווא","פראג, המאה ה־16","a"],
+ ["levush","רבי מרדכי יפה","פולין ופראג, המאה ה־16","a"],
+ ["sma","רבי יהושע פלק כ״ץ","פולין, המאה ה־16–17","a"],
+ ["gans","רבי דוד גנז","פראג, המאה ה־16","a"],
+ ["bach","רבי יואל סירקיש","פולין, המאה ה־17","a"],
+ ["shelah","רבי ישעיה הלוי הורוביץ","פראג וארץ ישראל, המאה ה־17","a"],
+ ["maharsha","המהרש״א – רבי שמואל אליעזר אידלס","פולין, המאה ה־17","a"],
+ ["tyt","רבי יום טוב ליפמן הלר","פראג ופולין, המאה ה־17","a"],
+ ["taz","רבי דוד הלוי סגל","פולין, המאה ה־17","a"],
+ ["shach","רבי שבתי הכהן","ליטא, המאה ה־17","a"],
+ ["knesset","רבי חיים בנבנשתי","טורקיה, המאה ה־17","a"],
+ ["mga","רבי אברהם אבלי גומבינר","פולין, המאה ה־17","a"],
+ ["shevet","רבי אליהו הכהן מאיזמיר","טורקיה, המאה ה־17–18","a"],
+ ["prich","רבי חזקיה די סילוה","ירושלים, המאה ה־17","a"],
+ ["azulai","רבי אברהם אזולאי","מרוקו וארץ ישראל, המאה ה־17","a"],
+ ["ohc","רבי חיים בן עטר","מרוקו וירושלים, המאה ה־18","a"],
+ ["ramchal","הרמח״ל – רבי משה חיים לוצאטו","איטליה, המאה ה־18","a"],
+ ["heilprin","רבי יחיאל היילפרין","ליטא, המאה ה־18","a"],
+ ["pnei","רבי יעקב יהושע פלק","פולין ואשכנז, המאה ה־18","a"],
+ ["shaagat","רבי אריה לייב גינצבורג","ליטא, המאה ה־18","a"],
+ ["polnoye","רבי יעקב יוסף מפולנאה","אוקראינה, המאה ה־18","a"],
+ ["noda","רבי יחזקאל לנדא","פראג, המאה ה־18","a"],
+ ["chida","החיד״א – רבי חיים יוסף דוד אזולאי","ארץ ישראל ואיטליה, המאה ה־18","a"],
+ ["elimelech","רבי אלימלך מליז׳נסק","פולין, המאה ה־18","a"],
+ ["berdichev","רבי לוי יצחק מברדיצ׳וב","אוקראינה, המאה ה־18","a"],
+ ["chernobyl","רבי מנחם נחום מטשרנוביל","אוקראינה, המאה ה־18","a"],
+ ["baal_tanya","רבי שניאור זלמן מלאדי (בעל התניא)","רוסיה הלבנה, המאה ה־18","a"],
+ ["kelin","רבי שמואל הלוי קעלין","בוהמיה, המאה ה־18","a"],
+ ["teomim","רבי יוסף תאומים","פולין, המאה ה־18","a"],
+ ["ketzot","רבי אריה לייב הכהן הלר","גליציה, המאה ה־18","a"],
+ ["lisa","רבי יעקב מליסא","פולין, המאה ה־18–19","a"],
+ ["volozhin","רבי חיים מוולוז׳ין","ליטא, המאה ה־18–19","a"],
+ ["nachman","רבי נחמן מברסלב","אוקראינה, המאה ה־18–19","a"],
+ ["danzig","רבי אברהם דנציג","ליטא, המאה ה־18–19","a"],
+ ["apta","רבי אברהם יהושע השל מאפטא","פולין ואוקראינה, המאה ה־18–19","a"],
+ ["dinov","רבי צבי אלימלך שפירא מדינוב","גליציה, המאה ה־19","a"],
+ ["yismach","רבי משה טייטלבוים","הונגריה, המאה ה־19","a"],
+ ["papo","רבי אליעזר פאפו","בולגריה, המאה ה־19","a"],
+ ["minchat","רבי יוסף באב״ד","גליציה, המאה ה־19","a"],
+ ["ettlinger","רבי יעקב עטלינגר","גרמניה, המאה ה־19","a"],
+ ["izbica","רבי מרדכי יוסף ליינר מאיזביצא","פולין, המאה ה־19","a"],
+ ["salanter","רבי ישראל סלנטר","ליטא, המאה ה־19","a"],
+ ["ganzfried","רבי שלמה גנצפריד","הונגריה, המאה ה־19","a"],
+ ["hirsch","רבי שמשון רפאל הירש","גרמניה, המאה ה־19","a"],
+ ["malbim","המלבי״ם – רבי מאיר ליבוש","מזרח אירופה, המאה ה־19","a"],
+ ["sanz","רבי חיים הלברשטאם מצאנז","גליציה, המאה ה־19","a"],
+ ["netziv","הנצי״ב – רבי נפתלי צבי יהודה ברלין","ליטא, המאה ה־19","a"],
+ ["bih","רבי יוסף חיים מבגדאד","בגדאד, המאה ה־19","a"],
+ ["sfat","רבי יהודה אריה לייב אלתר מגור","פולין, המאה ה־19","a"],
+ ["kelm","רבי שמחה זיסל זיו (הסבא מקלם)","ליטא, המאה ה־19","a"],
+ ["aruch_hashulchan","רבי יחיאל מיכל אפשטיין","ליטא, המאה ה־19","a"],
+ ["sochatchov","רבי אברהם בורנשטיין מסוכטשוב","פולין, המאה ה־19","a"],
+ ["chafetz","החפץ חיים – רבי ישראל מאיר הכהן","ליטא, המאה ה־19–20","a"],
+ ["novhardok","רבי יוסף יוזל הורוביץ (הסבא מנובהרדוק)","ליטא, המאה ה־20","a"],
+ ["brisk","רבי חיים סולובייצ׳יק מבריסק","ליטא, המאה ה־19–20","a"],
+ ["shem","רבי שמואל בורנשטיין מסוכטשוב","פולין, המאה ה־20","a"],
+ ["dvinsk","רבי מאיר שמחה הכהן מדווינסק","לטביה, המאה ה־20","a"],
+ ["shkop","רבי שמעון שקופ","ליטא, המאה ה־20","a"],
+ ["kaf","רבי יעקב חיים סופר","בגדאד וירושלים, המאה ה־20","a"],
+ ["kook","הרב אברהם יצחק הכהן קוק","ארץ ישראל, המאה ה־20","a"],
+ ["chazon","החזון איש – רבי אברהם ישעיהו קרליץ","ליטא ובני ברק, המאה ה־20","a"],
+ ["dessler","רבי אליהו אליעזר דסלר","אנגליה ובני ברק, המאה ה־20","a"],
+ ["feinstein","רבי משה פיינשטיין","ארצות הברית, המאה ה־20","a"],
+ ["slonim","רבי שלום נח ברזובסקי מסלונים","ירושלים, המאה ה־20","a"],
+ ["wolbe","רבי שלמה וולבה","ירושלים, המאה ה־20","a"],
+ ["ovadia","רבי עובדיה יוסף","ירושלים, המאה ה־20–21","a"],
+ ["neuwirth","רבי יהושע ישעיה נויבירט","ירושלים, המאה ה־20–21","a"],
+];
+
+// ---------- הספרים: [שם, מזהה מחבר, מפורסם=1, מה בספר] ----------
+const BOOKS = [
+ ["אמונות ודעות","rasag",1,"ספר יסוד באמונה, שמוכיח בשכל את עיקרי הדת"],
+ ["שאילתות","achai",0,"דרשות הלכה לפי סדר פרשות השבוע"],
+ ["הלכות גדולות","kayara",0,"מספרי ההלכה הקדומים, מימי הגאונים"],
+ ["חובות הלבבות","chovot",1,"ספר מוסר על המצוות שבלב: אמונה, בטחון, ענווה ותשובה"],
+ ["כתר מלכות","ribag",0,"שירה ותפילה גדולה, שנוהגים לומר ביום הכיפורים"],
+ ["הלכות הרי״ף","rif",1,"קיצור הגמרא להלכה – ״התלמוד הקטן״"],
+ ["ספר הערוך","aruch",0,"מילון למילים הקשות בתלמוד ובמדרשים"],
+ ["הכוזרי","rihal",1,"ויכוח בין מלך הכוזרים לחכם יהודי על אמונת ישראל"],
+ ["משנה תורה (היד החזקה)","rambam",1,"ספר ההלכה הגדול על כל התורה כולה, ב־14 ספרים"],
+ ["מורה נבוכים","rambam",1,"ספר מחשבה ופילוסופיה למי שנבוך בשאלות אמונה"],
+ ["המאור","razah",0,"השגות והערות על הלכות הרי״ף"],
+ ["ספר האשכול","eshkol",0,"ספר הלכות מסודר לפי נושאים"],
+ ["ספר העיטור","ittur",0,"ספר הלכות, בעיקר בדיני ממונות ושטרות"],
+ ["ספר המנהיג","manhig",0,"מנהגי התפילה והחגים בקהילות שונות"],
+ ["ספר חסידים","chasid",1,"ספר מוסר והנהגות של חסידי אשכנז"],
+ ["ספר הרוקח","rokeach",0,"הלכות ומוסר; שם הספר עולה בגימטריה ״אלעזר״"],
+ ["ספר יראים","yereim",0,"ספר מניין המצוות וביאור הלכותיהן"],
+ ["ספר התרומה","truma",0,"הלכות שבת, איסור והיתר, מזוזה ועוד"],
+ ["אור זרוע","oz",0,"ספר הלכות גדול של חכמי אשכנז"],
+ ["ספר מצוות גדול (סמ״ג)","smag",1,"הלכות כל המצוות: 248 עשה ו־365 לא תעשה"],
+ ["ספר מצוות קטן (סמ״ק)","smak",0,"המצוות הנוהגות בזמן הזה, מחולקות לשבעה עמודים"],
+ ["אגרת הרמב״ן","ramban",1,"מכתב לבנו על מידת הענווה, שנוהגים לקרוא פעם בשבוע"],
+ ["תורת האדם","ramban",0,"הלכות ביקור חולים, אבלות וכבוד המת"],
+ ["שערי תשובה","yona",1,"ספר יסוד בדרכי התשובה ובמעלתה"],
+ ["תורת הבית","rashba",1,"ספר הלכות כשרות: איסור והיתר ובשר בחלב"],
+ ["משמרת הבית","rashba",0,"תשובה על ההשגות שנכתבו על ספר תורת הבית"],
+ ["בדק הבית","raah",0,"השגות על ספר תורת הבית של הרשב״א"],
+ ["אורחות חיים (הנהגות טובות)","rosh",1,"צוואה קצרה של הנהגות ישרות, שנוהגים ללמוד יום יום"],
+ ["ארבעה טורים","tur",1,"ספר ההלכה שחילק את הדינים לארבעה חלקים – הטור"],
+ ["כד הקמח","bachye",0,"דרשות לפי סדר א״ב על אמונה ומידות"],
+ ["בית הבחירה","meiri",0,"פירוש רחב על התלמוד, בבהירות ובסדר"],
+ ["מעלות המידות","maalot",0,"ספר מוסר על המידות הטובות, מידה אחר מידה"],
+ ["שערי אורה","gikatilla",0,"ספר קבלה על שמות הקודש"],
+ ["ספר אבודרהם","abudarham",0,"פירוש התפילות וטעמי המנהגים"],
+ ["דרשות הר״ן","ran",0,"שתים עשרה דרשות באמונה ובמחשבת ישראל"],
+ ["מגיד משנה","magid",0,"פירוש על משנה תורה לרמב״ם, שמראה את מקורותיו"],
+ ["מנורת המאור","aboab",1,"אוסף מדרשי חז״ל על מוסר ומידות, לפי נושאים"],
+ ["אור ה׳","crescas",0,"ספר מחשבה על עיקרי האמונה"],
+ ["שו״ת תשב״ץ","tashbetz",0,"שאלות ותשובות רבות מכל חלקי ההלכה"],
+ ["ספר העיקרים","albo",1,"ספר מחשבה על שלושת העיקרים של אמונת ישראל"],
+ ["עקדת יצחק","arama",0,"דרשות פילוסופיות על פרשות התורה"],
+ ["נימוקי יוסף","habiba",0,"פירוש על הלכות הרי״ף"],
+ ["עין יעקב","habib",1,"אוסף כל דברי האגדה שבתלמוד"],
+ // אחרונים
+ ["שולחן ערוך","karo",1,"ספר ההלכה המקובל על כל ישראל"],
+ ["בית יוסף","karo",1,"פירוש רחב על הטור, שממנו נולד השולחן ערוך"],
+ ["כסף משנה","karo",0,"פירוש על משנה תורה לרמב״ם"],
+ ["דרכי משה","rema",0,"הגהות על הטור, לפי מנהגי אשכנז"],
+ ["המפה – הגהות על השולחן ערוך","rema",1,"ההגהות שמוסיפות לשולחן ערוך את מנהגי אשכנז"],
+ ["ים של שלמה","maharshal",0,"פסקי הלכה מתוך עיון בסוגיות התלמוד"],
+ ["שיטה מקובצת","shitah",0,"אוסף פירושי ראשונים על התלמוד"],
+ ["פרדס רמונים","ramak",0,"ספר יסוד בתורת הקבלה"],
+ ["תומר דבורה","ramak",1,"ספר קטן על ההליכה בדרכי ה׳ ובמידותיו"],
+ ["ראשית חכמה","vidas",1,"ספר מוסר גדול על יראת שמים ואהבת ה׳"],
+ ["עץ חיים","vital",0,"תורת הקבלה של האר״י הקדוש, כפי שכתב תלמידו"],
+ ["שערי קדושה","vital",0,"ספר על תיקון המידות והדרך לרוח הקודש"],
+ ["ספר חרדים","azkari",0,"מצוות התורה לפי אברי הגוף, עם הנהגות ותשובה"],
+ ["כלי יקר","kli",1,"פירוש דרשני על התורה"],
+ ["גבורות ה׳","maharal",0,"ספר על יציאת מצרים וסודה"],
+ ["נצח ישראל","maharal",0,"ספר על הגלות והגאולה"],
+ ["גור אריה","maharal",0,"פירוש על פירוש רש״י לתורה"],
+ ["הלבושים","levush",0,"ספר הלכה בסגנון קצר ומבואר, על כל חלקי הטור"],
+ ["סמ״ע – ספר מאירת עיניים","sma",0,"פירוש על השולחן ערוך חושן משפט"],
+ ["צמח דוד","gans",0,"ספר היסטוריה: תולדות ישראל ותולדות העולם"],
+ ["בית חדש (ב״ח)","bach",0,"פירוש על הטור"],
+ ["שני לוחות הברית (של״ה)","shelah",1,"ספר גדול של הלכה, מוסר וקבלה"],
+ ["חידושי הלכות ואגדות","maharsha",0,"פירוש על התלמוד, נדפס בסוף כל דף גמרא"],
+ ["תוספות יום טוב","tyt",1,"פירוש על המשניות, נדפס בכל משנה"],
+ ["טורי זהב (ט״ז)","taz",0,"פירוש על השולחן ערוך"],
+ ["שפתי כהן (ש״ך)","shach",0,"פירוש על השולחן ערוך יורה דעה וחושן משפט"],
+ ["כנסת הגדולה","knesset",0,"הגהות ופסקים על הטור והשולחן ערוך"],
+ ["מגן אברהם","mga",0,"פירוש על השולחן ערוך אורח חיים"],
+ ["שבט מוסר","shevet",0,"ספר מוסר חריף ומעורר לתשובה"],
+ ["פרי חדש","prich",0,"פירוש על השולחן ערוך"],
+ ["חסד לאברהם","azulai",0,"ספר קבלה ומחשבה"],
+ ["אור החיים","ohc",1,"פירוש עמוק על התורה, שאוהבים במיוחד בחסידות"],
+ ["מסילת ישרים","ramchal",1,"ספר מוסר שעולה מדרגה אחר מדרגה – מזהירות ועד קדושה"],
+ ["דרך ה׳","ramchal",1,"ספר מסודר על יסודות האמונה"],
+ ["סדר הדורות","heilprin",0,"רשימת דורות החכמים ותולדות ישראל לפי הסדר"],
+ ["פני יהושע","pnei",0,"חידושים על התלמוד, מספרי היסוד בישיבות"],
+ ["שאגת אריה","shaagat",0,"שאלות ותשובות בפלפול חריף"],
+ ["תולדות יעקב יוסף","polnoye",0,"הספר הראשון שנדפס בתורת החסידות"],
+ ["נודע ביהודה","noda",1,"שאלות ותשובות מפורסמות בכל חלקי ההלכה"],
+ ["שם הגדולים","chida",0,"רשימה של חכמי ישראל ושל ספריהם"],
+ ["ברכי יוסף","chida",0,"הגהות וחידושים על השולחן ערוך"],
+ ["נועם אלימלך","elimelech",1,"ספר חסידות על פרשות השבוע"],
+ ["קדושת לוי","berdichev",1,"ספר חסידות על התורה והחגים, מלא אהבת ישראל"],
+ ["מאור עינים","chernobyl",0,"ספר חסידות על פרשות השבוע"],
+ ["תניא (ליקוטי אמרים)","baal_tanya",1,"ספר היסוד של חסידות חב״ד"],
+ ["שולחן ערוך הרב","baal_tanya",0,"ספר הלכה מסודר, שנכתב בבקשת המגיד ממזריטש"],
+ ["מחצית השקל","kelin",0,"פירוש על המגן אברהם"],
+ ["פרי מגדים","teomim",0,"פירוש על הט״ז והמגן אברהם"],
+ ["קצות החושן","ketzot",1,"חידושים על חושן משפט, ספר יסוד בישיבות"],
+ ["נתיבות המשפט","lisa",0,"חידושים על חושן משפט, שמתווכח עם קצות החושן"],
+ ["נפש החיים","volozhin",1,"ספר על כוחו של האדם, על תפילה ועל תלמוד תורה"],
+ ["ליקוטי מוהר״ן","nachman",1,"תורותיו של רבי נחמן, כפי שכתבן תלמידו"],
+ ["חיי אדם","danzig",1,"ספר הלכה קצר וברור לבעלי בתים"],
+ ["אוהב ישראל","apta",0,"ספר חסידות על פרשות השבוע"],
+ ["בני יששכר","dinov",1,"ספר חסידות על חודשי השנה ומועדיה"],
+ ["ישמח משה","yismach",0,"ספר חסידות על התורה"],
+ ["פלא יועץ","papo",1,"ספר מוסר לפי סדר א״ב, עם עצות לחיים"],
+ ["מנחת חינוך","minchat",0,"חידושים על ספר החינוך, מצווה אחר מצווה"],
+ ["ערוך לנר","ettlinger",0,"חידושים על מסכתות התלמוד"],
+ ["מי השילוח","izbica",0,"ספר חסידות על פרשות השבוע"],
+ ["אגרת המוסר","salanter",0,"מכתב על לימוד מוסר ותיקון המידות"],
+ ["קיצור שולחן ערוך","ganzfried",1,"ההלכות הנחוצות לכל יהודי, בלשון קצרה"],
+ ["חורב","hirsch",0,"ביאור טעמי המצוות לדור הצעיר"],
+ ["התורה והמצוה","malbim",0,"פירוש על חומש ויקרא ועל ספר דברים, לפי דרשות חז״ל"],
+ ["דברי חיים","sanz",0,"שאלות ותשובות ודברי חסידות"],
+ ["העמק דבר","netziv",0,"פירוש על התורה"],
+ ["בן איש חי","bih",1,"הלכות לפי פרשות השבוע, שנאמרו בדרשות"],
+ ["שפת אמת","sfat",1,"ספר חסידות על פרשות השבוע והמועדים"],
+ ["חכמה ומוסר","kelm",0,"מכתבים ומאמרים על תיקון המידות"],
+ ["ערוך השולחן","aruch_hashulchan",1,"ספר הלכה על כל חלקי השולחן ערוך, מהמקורות ועד הפסק"],
+ ["אבני נזר","sochatchov",0,"שאלות ותשובות בעמקות גדולה"],
+ ["משנה ברורה","chafetz",1,"פירוש על השולחן ערוך אורח חיים – ספר ההלכה בכל בית"],
+ ["שמירת הלשון","chafetz",1,"ספר על חומרת לשון הרע ועל שכר השומר את פיו"],
+ ["אהבת חסד","chafetz",0,"ספר על מצוות הגמילות חסדים"],
+ ["מדרגת האדם","novhardok",0,"ספר מוסר על בטחון ועל עבודת המידות"],
+ ["חידושי רבי חיים הלוי","brisk",0,"חידושים על הרמב״ם בדרך הלימוד ״הבריסקאית״"],
+ ["שם משמואל","shem",0,"ספר חסידות על פרשות השבוע והמועדים"],
+ ["משך חכמה","dvinsk",0,"פירוש עמוק על התורה"],
+ ["אור שמח","dvinsk",0,"חידושים על משנה תורה לרמב״ם"],
+ ["שערי יושר","shkop",0,"ספר יסוד בדרך הלימוד בישיבות"],
+ ["כף החיים","kaf",0,"פירוש רחב על השולחן ערוך אורח חיים"],
+ ["אורות","kook",0,"מאמרים על ארץ ישראל, על התשובה ועל הגאולה"],
+ ["חזון איש","chazon",1,"חידושים ופסקי הלכה על כל חלקי התורה"],
+ ["מכתב מאליהו","dessler",1,"מאמרי מחשבה ומוסר, שכתבו תלמידיו"],
+ ["אגרות משה","feinstein",1,"שאלות ותשובות על כל שאלות הדור החדש"],
+ ["נתיבות שלום","slonim",1,"ספר חסידות על התורה והמועדים"],
+ ["עלי שור","wolbe",0,"ספר על דרכי המוסר ועבודת האדם"],
+ ["יביע אומר","ovadia",1,"שאלות ותשובות, עם מקורות רבים מאוד"],
+ ["שמירת שבת כהלכתה","neuwirth",1,"הלכות שבת מסודרות לכל בית"],
+];
+
+const A = Object.fromEntries(AUTHORS.map(a=>[a[0],{id:a[0],name:a[1],info:a[2],era:a[3]}]));
+BOOKS.forEach(b=>{ if(!A[b[1]]) console.error("חסר מחבר",b); });
+const B = BOOKS.map(b=>({title:b[0],aid:b[1],famous:!!b[2],about:b[3],era:A[b[1]].era}));
+
+const MODES = [
+ {key:"famous", ic:"⭐", name:"הספרים המפורסמים", desc:"להתחלה – הספרים שכולם מכירים", filter:b=>b.famous, rev:false},
+ {key:"rishonim", ic:"🕯️", name:"גאונים וראשונים", desc:"הכוזרי, תורת הבית, חובות הלבבות…", filter:b=>b.era==="r", rev:false},
+ {key:"acharonim", ic:"📖", name:"אחרונים", desc:"מסילת ישרים, נפש החיים, משנה ברורה…", filter:b=>b.era==="a", rev:false},
+ {key:"reverse", ic:"🔄", name:"הפוך: מה הוא חיבר?", desc:"שם הרב – ואתם בוחרים את הספר", filter:()=>true, rev:true},
+];
+const ROUND = 12;
+const PRAISE_OK = ["יפה מאוד!","כל הכבוד!","מצוין!","בדיוק!","אתה בקיא בספרים!","תלמיד חכם!","נכון!","ידעת!"];
+const PRAISE_STREAK = ["רצף מנצח! 🔥","אי אפשר לעצור אותך! 🔥","ספרייה מהלכת! 📚"];
+
+// ---------- עזרים ----------
+const $ = id=>document.getElementById(id);
+const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+const strip = s=>s.replace(/[^א-ת]/g,"");
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function show(id){["menu","game","end","learn"].forEach(s=>$(s).classList.toggle("hidden",s!==id));document.body.classList.toggle("playing",id==="game");window.scrollTo(0,0);}
+
+// ---------- צלילים ----------
+let AC=null, muted = store("mc_mute")==="1";
+$("mute").textContent = muted?"🔇":"🔊";
+$("mute").onclick=()=>{muted=!muted;store("mc_mute",muted?"1":"0");$("mute").textContent=muted?"🔇":"🔊";};
+function tone(freq,start,dur,type="sine",vol=.18){
+  if(muted)return; try{
+  AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=freq;
+  const t=AC.currentTime+start;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.05);}catch(e){}
+}
+// כמו בחידוני ההלכה: כל תשובה נכונה ברצף מוסיפה תו ועולה בסולם; 10 ברצף – מנגינה חגיגית
+function seq(freqs,step){freqs.forEach((f,i)=>tone(f,i*step,step*.95,"sine",.25));}
+const SCALE=[523,587,659,698,784,880,988,1047,1175,1319,1397,1568];
+function sOk(n){
+  if(n>=10&&n%10===0){seq([523,659,784,1047,1319,1047,1319,1568],.12);return;}
+  if(n<=1){seq([523,659,784],.13);return;}
+  const k=Math.min(n+1,9),base=Math.min(n-1,3);
+  seq(SCALE.slice(base,base+k),Math.max(.07,.14-n*.008));
+}
+const sBad=()=>seq([440,392],.15);   // צליל רך – טעות לא מענישה
+function song(notes){
+  if(muted)return; try{
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  let t=AC.currentTime+.05;
+  notes.forEach(n=>{n[0].forEach((f,j)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=j?"sine":"triangle";o.frequency.value=f;o.connect(g);g.connect(AC.destination);
+    const v=j?.09:.2;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]*.98);o.start(t);o.stop(t+n[1]);});t+=n[1];});
+  }catch(e){}
+}
+function sGrand(){   // מנגינת הסיום של חידוני ההלכה
+  const E4=330,G4=392,C5=523,D5=587,E5=659,F5=698,G5=784,A5=880,B5=988,C6=1047;
+  song([[[G4],.16],[[C5,E4],.16],[[E5,G4],.16],[[G5,C5],.38],[[E5,C5],.16],[[G5,E5],.5],
+        [[A5,F5],.16],[[G5,E5],.16],[[F5,D5],.16],[[E5,C5],.16],[[D5,B5/2],.16],[[E5,C5],.38],
+        [[G4],.14],[[C5],.14],[[E5],.14],[[G5],.14],[[C6,E5],.14],[[E5],.14],[[G5],.14],[[C6,G5],.3],
+        [[B5,G5],.16],[[C6,E5,G5,C5],1.4]]);
+}
+const sWin=()=>seq([523,659,784,1047,784,659],.14);
+
+// ---------- קונפטי ----------
+const cv=$("fx"),cx=cv.getContext("2d");let parts=[];
+function fit(){cv.width=innerWidth;cv.height=innerHeight;} addEventListener("resize",fit); fit();
+function confetti(n=90){const cols=["#b8862b","#e2b75a","#7b2d26","#2e7d4f","#4a7bd0"];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-10-3,c:pick(cols),r:Math.random()*6+3,l:120});
+  if(parts.length===n)requestAnimationFrame(loop);}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*.6);});
+  parts=parts.filter(p=>p.l>0&&p.y<innerHeight+20); if(parts.length)requestAnimationFrame(loop); else cx.clearRect(0,0,cv.width,cv.height);}
+
+// ---------- תפריט ----------
+function renderMenu(){
+  $("modes").innerHTML="";
+  MODES.forEach(m=>{
+    const n=B.filter(m.filter).length, best=store("mc_best_"+m.key);
+    const el=document.createElement("button");el.className="mode";
+    el.innerHTML=`<span class="ic">${m.ic}</span><b>${m.name}</b><span>${m.desc}</span><span style="display:block">${n} ספרים</span>`+(best?`<span class="best">השיא שלך: ${best}</span>`:"");
+    el.onclick=()=>start(m);$("modes").appendChild(el);
+  });
+}
+
+// ---------- משחק ----------
+let S;
+function makeQ(book,mode,pool){
+  if(!mode.rev){
+    // שאלה: מי חיבר? – מסיחים מאותה תקופה, מחברים אחרים
+    const others=shuffle(AUTHORS.filter(a=>a[0]!==book.aid&&a[3]===book.era)).slice(0,3).map(a=>A[a[0]]);
+    const opts=shuffle([A[book.aid],...others]);
+    return {label:"מי חיבר את הספר",text:book.title,opts:opts.map(a=>({t:a.name,ok:a.id===book.aid})),book};
+  }else{
+    // שאלה הפוכה: מה חיבר הרב? – מסיחים: ספרים של מחברים אחרים
+    const others=shuffle(B.filter(b=>b.aid!==book.aid)).filter((b,i,arr)=>arr.findIndex(x=>x.aid===b.aid)===i).slice(0,3);
+    const opts=shuffle([book,...others]);
+    return {label:"איזה ספר חיבר",text:A[book.aid].name,opts:opts.map(b=>({t:b.title,ok:b===book})),book};
+  }
+}
+function start(mode){
+  // ספרים שנשאלו פחות – קודם (שמירה בדפדפן)
+  const seen=JSON.parse(store("mc_seen")||"{}");
+  let pool=shuffle(B.filter(mode.filter)).sort((a,b)=>(seen[a.title]||0)-(seen[b.title]||0));
+  let chosen=[],used=new Set();
+  for(const b of pool){ if(mode.rev&&used.has(b.aid))continue; chosen.push(b);used.add(b.aid); if(chosen.length===ROUND)break;}
+  chosen=shuffle(chosen);
+  chosen.forEach(b=>seen[b.title]=(seen[b.title]||0)+1); store("mc_seen",JSON.stringify(seen));
+  S={mode,qs:chosen.map(b=>makeQ(b,mode)),i:0,score:0,streak:0,right:0,wrong:[]};
+  show("game");ask();
+}
+function ask(){
+  const q=S.qs[S.i];
+  $("qnum").textContent=`שאלה ${S.i+1} מתוך ${S.qs.length}`;
+  $("prog").style.width=(S.i/S.qs.length*100)+"%";
+  $("score").textContent=S.score+" נק׳";
+  $("streak").innerHTML=S.streak>=2?`<span class="streak">🔥 ${S.streak} ברצף</span>`:"";
+  $("qlabel").textContent=q.label+"…";
+  $("qtext").textContent=q.text+"?";
+  $("praise").textContent="";$("praise").className="praise";
+  $("fact").className="fact";$("next").classList.add("hidden");
+  $("opts").innerHTML="";
+  q.opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;b.onclick=()=>answer(b,o);$("opts").appendChild(b);});
+}
+function answer(btn,o){
+  const q=S.qs[S.i];
+  [...$("opts").children].forEach((b,k)=>{b.disabled=true;if(q.opts[k].ok)b.classList.add("ok");});
+  if(o.ok){
+    S.streak++;S.right++;const pts=10+Math.min(S.streak-1,5)*2;S.score+=pts;
+    $("praise").textContent=(S.streak>=3&&S.streak%3===0?pick(PRAISE_STREAK):pick(PRAISE_OK))+`  +${pts}`;
+    $("praise").className="praise g";sOk(S.streak); if(S.streak>=3&&S.streak%3===0)confetti(50);
+  }else{
+    btn.classList.add("bad");S.streak=0;S.wrong.push(q.book);
+    $("praise").textContent="לא נורא – עכשיו כבר תזכור!";$("praise").className="praise r";sBad();
+  }
+  const au=A[q.book.aid];
+  $("fact").innerHTML=`📜 <b>${q.book.title}</b> – ${q.book.about}.<br>✍️ <b>${au.name}</b> · ${au.info}.`;
+  $("fact").className="fact show";
+  $("score").textContent=S.score+" נק׳";
+  $("next").textContent=S.i+1<S.qs.length?"הלאה ←":"לתוצאות ←";
+  $("next").classList.remove("hidden");$("next").focus();
+}
+$("next").onclick=()=>{S.i++; if(S.i<S.qs.length)ask(); else finish();};
+function finish(){
+  $("prog").style.width="100%";
+  const n=S.qs.length, r=S.right, pct=r/n;
+  const stars=pct===1?3:pct>=.75?2:pct>=.4?1:0;
+  $("stars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
+  $("final").textContent=S.score+" נקודות";
+  $("endmsg").textContent=`ענית נכון על ${r} מתוך ${n}. `+(pct===1?"מושלם! אתה מכיר את ספרי ישראל כמו את כף ידך.":pct>=.75?"יפה מאוד! עוד קצת – ותגיע לשלמות.":pct>=.4?"התחלה טובה! כל סיבוב מוסיף ידיעה.":"כדאי לעבור על הרשימה ולנסות שוב – תופתע כמה מהר זה נכנס!");
+  const k="mc_best_"+S.mode.key, best=+(store(k)||0);
+  if(S.score>best){store(k,S.score); if(best)$("endmsg").textContent+=" 🏆 שיא חדש!";}
+  $("review").innerHTML=S.wrong.length?"<b>כדאי לחזור על:</b><ul>"+S.wrong.map(b=>`<li><b>${b.title}</b> – ${A[b.aid].name}</li>`).join("")+"</ul>":"";
+  show("end"); if(stars===3){sGrand();confetti(160);} else if(stars===2){sWin();confetti(110);} else sOk(Math.max(S.streak,3));
+}
+$("again").onclick=()=>start(S.mode);
+$("home").onclick=$("quit").onclick=()=>{renderMenu();show("menu");};
+
+// ---------- לימוד ----------
+let ltab="all";
+function renderLearn(){
+  const tabs=[["all","הכול"],["r","גאונים וראשונים"],["a","אחרונים"],["famous","המפורסמים"]];
+  $("ltabs").innerHTML="";tabs.forEach(([k,t])=>{const b=document.createElement("button");b.className="tab"+(k===ltab?" on":"");b.textContent=t;b.onclick=()=>{ltab=k;renderLearn();};$("ltabs").appendChild(b);});
+  const q=strip($("search").value);
+  const rows=B.filter(b=>ltab==="all"||(ltab==="famous"?b.famous:b.era===ltab))
+    .filter(b=>!q||strip(b.title+A[b.aid].name).includes(q));
+  $("ltable").innerHTML=rows.map(b=>`<tr><td><b>${b.title}</b><br><span class="i">${b.about}</span></td><td>${A[b.aid].name}<br><span class="i">${A[b.aid].info}</span></td></tr>`).join("");
+}
+$("search").oninput=renderLearn;
+$("toLearn").onclick=()=>{renderLearn();show("learn");};
+$("learnBack").onclick=()=>{renderMenu();show("menu");};
+
+renderMenu();
+</script>
+</body>
+</html>

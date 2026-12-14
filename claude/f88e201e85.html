@@ -1,0 +1,136 @@
+<!doctype html><html lang="he" dir="rtl"><head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>סיכום השבת - שכלול הספרים (12.12)</title><style>body{font:16px/1.7 "Segoe UI",Arial;max-width:980px;margin:0 auto;padding:12px 18px;background:#f6f7f9;color:#1d2430}table{border-collapse:collapse;margin:10px 0}td,th{border:1px solid #d0d5dd;padding:5px 9px;text-align:right}pre{white-space:pre-wrap;background:#fff;border:1px solid #e4e7ec;padding:14px;border-radius:10px}code{background:#eef1f6;padding:1px 5px;border-radius:5px}</style><meta property="og:title" content="סיכום השבת - שכלול הספרים (12.12)">
+<meta property="og:description" content="סיכום השבת - שכלול הספרים (12.12)">
+<meta property="og:image" content="https://www.kol-toda.co.il/pc-reports/og/sr-pc-reports-claude-f88e201e85.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kol-toda.co.il/pc-reports/claude/f88e201e85.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="הקול החמישי – יהודה טאוב">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.kol-toda.co.il/a.js"></script>
+</head><body><div style="font:14px Segoe UI,Arial;margin:10px 16px"><a href="index.html">← לכל הדוחות של Claude</a></div><h1>סיכום השבת: שכלול השיטה ב-hb-lab (11.12 בערב עד 12.12 ב-14:45, סבבים 1–14)</h1>
+<p>השבת עבדנו בפייתון בלבד, בלי סוכנים קוראים (claude -p) ובלי run_shelf. ממצאי התיקון של הסוכן בספרים הגמורים (60 ספרים, כ-16,500 עמודים) שימשו "אמת" למדידה. כל סבב כלל שלושה שלבים: פענוח מחדש של כל המדף (145 ספרים), בניית ספרים לא מוגהים, ותיקון קישורי המדפים. כל ספר נבנה בשם "&lt;ספר&gt; (שיטה חדשה, לא מוגה).html", עם השורה "נוסח ממוחשב, לא עבר הגהת סוכן". ספר ישן הוחלף רק כשהחדש טוב ממנו.</p>
+<h2>במספרים</h2>
+<ul>
+<li><strong>ספרים ישנים שהוחלפו:</strong> 140 החלפות בסך הכול (לפי יומני הבנייה; ספר שנבנה פעמיים בסבב אחד אולי נספר פעמיים). לפי סבבים: 106 בסבב 2, 13 בסבב 3, 4 בסבב 6, 4 בסבב 8, 1 בסבב 9, 1 בסבב 10, 3 בסבב 11 ו-8 בסבב 13.</li>
+<li><strong>הספרים שהוחלפו</strong> עברו ל-<code>C:\מחיקה\2026-12-11 ספרים ישנים שהוחלפו בגרסה מוגהת\</code>.</li>
+<li><strong>שאר המדף:</strong> 6 ספרים נשארו בגרסה הישנה, ולשאר לא היה ספר ישן.</li>
+<li><strong>שגיאות לעמוד</strong> (מה שהסוכן היה צריך לתקן; נמדד על 60 הספרים הגמורים, בלי רווחים סביב פיסוק): ירדו מ-14.5 ל-10.9, כלומר ‎-25%.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>סוג שגיאה</th>
+<th>שינוי</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>סוגריים הפוכים</td>
+<td>‎-81%</td>
+</tr>
+<tr>
+<td>סדר מילים</td>
+<td>‎-62%</td>
+</tr>
+<tr>
+<td>מילה חתוכה</td>
+<td>‎-55%</td>
+</tr>
+<tr>
+<td>מספר פסוק/טור שנדבק</td>
+<td>‎-48%</td>
+</tr>
+<tr>
+<td>אחר</td>
+<td>‎-40%</td>
+</tr>
+<tr>
+<td>מרכאות או מקף</td>
+<td>‎-32%</td>
+</tr>
+<tr>
+<td>אותיות</td>
+<td>‎-14%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>מילים לא מוכרות לכל 1,000 במדף</strong> (145 ספרים, ממוצע משוקלל לפי מספר המילים): אחרי שיטת הספר, ירדו מ-14.1 ל-13.2.</li>
+<li><strong>שינוי לפי ספר:</strong> 118 ספרים השתפרו, ו-4 הורעו מעט (s09-b001, s09-b002, s09-b003, s24-b005, ב-0.3–0.8).</li>
+<li><strong>הערות שוליים:</strong> 94 ספרים כוללים עכשיו 3,524 תיבות הערות. נוסף על כך נשמרו 3,330 סימוני הערה מהגוף ([^N]), שמקושרים להערה.</li>
+<li><strong>שורות קו:</strong> נשארו 0.</li>
+</ul>
+<h2>מה נבנה (לפי סדר)</h2>
+<ol>
+<li><strong>סבבים 1–4: למידה מתיקוני הסוכן.</strong> הכלים: learn_from_reader, eval_learn (בדיקה שבה כל ספר נבדק בלי עצמו), book_method_v2 ו-learned_rules.json.</li>
+<li><strong>תנאי מעבר לכלל:</strong> דיוק של 95% לפחות, ואף ספר לא הורע.</li>
+<li><strong>מה נכנס:</strong> תבניות, מילים חוזרות, צמדים הפוכים, ref_flip, strong_pair ו-tess2nd.</li>
+<li><strong>Tesseract:</strong> שימש כחוות דעת שנייה, עם מטמון לכל המדף.</li>
+<li><strong>ההחלטה על זוגות אותיות:</strong> הם לא עוברים בין ספרים, ונלמדים מחדש בכל ספר.</li>
+<li><strong>סבבים 5–7: פענוח v2.</strong> הסדר נקבע לפי המיקום של כל תו בעמוד. שלוש תוצאות עיקריות:</li>
+<li><strong>השגיאות לעמוד</strong> ירדו ב-24%, כולל ‎-81% בסוגריים;</li>
+<li><strong>רגרסיות שתוקנו:</strong> קידוד 7 ביט (s15-b002, מ-121.6 ל-7.0 מילים לא מוכרות), ריווח אותיות וגליף ניקוד;</li>
+<li><strong>structure.py עצמו לא שונה,</strong> כי תור השו"ת משתמש בו.</li>
+<li><strong>סבב 8: החלפה לפי גרסת הפענוח וכלל החלפה מרוכך.</strong> כשהפענוח משתנה, הספר מוכן מחדש.</li>
+<li><strong>כלל ההחלפה:</strong> החדש מחליף את הישן אם מספר המילים הלא מוכרות בו לא גבוה ביותר מ-8%, מספר המילים לא ירד ביותר מ-2%, ואין פחות יחידות או הערות.</li>
+<li><strong>סבבים 9–10: הערות שוליים לפי גיאומטריה.</strong> זיהוי לפי מספור בספרות, באותיות או במספר עילי.</li>
+<li><strong>טקסט ההערה:</strong> בסדר של v2.</li>
+<li><strong>קו מפריד:</strong> קובע איפה מתחילות ההערות. פסקה קטנה מעל הקו חוזרת לגוף.</li>
+<li><strong>סבב 11:</strong></li>
+<li><strong>סוגריים:</strong> כיוון כל סוגר נקבע לפי הצורה שלו במקום. ב-s05-b005 סוגריים בצורה הפוכה ירדו מ-288 ל-6, וב-s24-b051 מ-114 ל-0.</li>
+<li><strong>[^N]:</strong> סימון הערה עילי בגוף נשמר.</li>
+<li><strong>הדגשה מזויפת:</strong> במקום אות מודפסת פעמיים נשארת אחת ("ת״״״״ת" נהיה "ת״ת").</li>
+<li><strong>שורות קו:</strong> נמחקות בכל העמודים.</li>
+<li><strong>תבניות:</strong> נכרו מחדש מעל v2 (31 נוספו, 4 נדחו).</li>
+<li><strong>סבב 12:</strong></li>
+<li><strong>מרכאה סוגרת:</strong> מרכאה סוגרת עם רווח לפניה מתוקנת בקוד ('"רק "' נהיה '"רק"'). ב-s02-b008 המקרים ירדו מ-1,083 ל-267.</li>
+<li><strong>ניקוי תבניות:</strong> הוצאו 64 תבניות ישנות שלא מוצאות התאמה ב-v2.</li>
+<li><strong>tess2nd_ed2:</strong> נשאר פעיל, אחרי בדיקה בעין (9 מתוך 12 אי-ההתאמות היו פספוסים של הסוכן).</li>
+<li><strong>סבב 13:</strong></li>
+<li><strong>מילה מרווחת-אותיות</strong> מתחברת ("ה ר ג י ש" נהיה "הרגיש"), רק כשהמילה המחוברת מוכרת ושכיחה.</li>
+<li><strong>מרכאה סוגרת</strong> מטופלת ברמת הפסקה כולה.</li>
+<li><strong>באג שנמצא ותוקן:</strong> תווי הסימון של סבב 11 (\x02, \x03) מחקו את האות נ בספרים שמקדדים אותה כתו בקרה. ב-s24-b060 המילים הלא מוכרות עלו בגלל זה מ-9.3 ל-27, וב-s15-b000 מ-5.3 ל-15.9. הספרים האלה נבנו בסבבים 11–12 עם הבאג, ובסבב 13 נבנו מחדש תקינים.</li>
+<li>
+<p><strong>כלל ההחלפה:</strong> סופרים רק הערות ממוספרות. ב-J ה"הערות" היו פסקאות בגופן קטן, בלי מספר ובלי קישור מהגוף (s24-b005: 176 תיבות, אף אחת לא ממוספרת). בעקבות זה הוחלפו 8 ספרים.</p>
+</li>
+<li>
+<p><strong>סבב 14 (12.12, 13:32–14:45):</strong> קטע מרווח-אותיות מתחבר לפי מיקום האותיות בעמוד. הרווח בין מילים רחב מהרווח בין אותיות, ולכן "י ר א ת ש מ י ם" נהיה "יראת שמים", ו"ל י י ס ר א ת ע צ מ ו" נהיה "לייסר את עצמו".</p>
+</li>
+<li><strong>מתי לא מחברים:</strong><ul>
+<li>המילה שתיווצר קצרה מ-2 אותיות, או בנויה מאות אחת שחוזרת;</li>
+<li>פחות מ-60% מהאותיות נמצאות במילים מוכרות;</li>
+<li>מיד לפני הקטע או אחריו יש מילה צמודה.</li>
+</ul>
+</li>
+<li><strong>התוצאה:</strong> רצפים מרווחים במדף ירדו מ-17,478 ל-8,548. ב-s24-b003 הם ירדו מ-649 ל-188, וב-s08-b001 מ-118 ל-74.</li>
+<li><strong>בבדיקה הממוקדת על 6 ספרים</strong> לא הייתה רגרסיה. התנאי שנוסף בסבב 13 (לא לחבר ליד ניקוד) תיקן את החיבורים השגויים ב-bm-bitachon (10.856→10.827 שגיאות לעמוד).</li>
+<li><strong>ניקוד במדף:</strong> לא נמצא אף חיבור של אותיות מנוקדות.</li>
+<li><strong>החלפות:</strong> בסבב לא הוחלף אף ספר, ו-6 נשארו בגרסה הישנה. 145 ספרים פוענחו מחדש, אף אחד לא נכשל, ואין קישורים שבורים.</li>
+<li><strong>מילים לא מוכרות במדף בסוף השבת:</strong> 13.19 לכל 1,000, לעומת 14.12 בתחילתה. 118 ספרים השתפרו ו-4 הורעו.</li>
+</ol>
+<h2>מה פתוח</h2>
+<ul>
+<li><strong>6 ספרים נשארו בגרסה הישנה:</strong></li>
+<li><strong>s24-b085:</strong> החדש קצר ב-4.6% במילים, כי J הכפיל טקסט לתיבות.</li>
+<li><strong>מילים לא מוכרות מעל הסף</strong> בחמשת האחרים: s24-b022, s24-b071, s07-b004, s24-b005, s24-b011.</li>
+<li><strong>הערות בסוף פרק:</strong> לא נבנה. בספרי הבדיקה (s24-b085, s24-b022, s24-b008, s24-b005) אין כמעט הערות ממוספרות או סימנים עיליים ב-PDF. מה ש-J הציג שם כהערות הוא פסקאות בגופן קטן.</li>
+<li><strong>רצפים מרווחים במדף:</strong> נשארו 8,548 שלא חוברו. רובם קטעים שבהם הרווח בין מילים לא רחב בבירור מהרווח בין אותיות, למשל s24-b069: "מ צ ו ו ת נ א מ ר ו ל ו ל מ ש ה".</li>
+<li><strong>מרכאה סוגרת עם רווח לפניה:</strong> נשארו 2,541 מקרים במדף, רובם זבל OCR או ״ שמשמש כמפריד (s24-b052 לבדו: 666).</li>
+<li><strong>הספרים הסרוקים:</strong> שכבת ה-OCR שלהם עצמה חסרה לפעמים (s24-b049 עמוד 119: "י׳." חסר).</li>
+<li><strong>tess2nd_ed2:</strong> 94.2%. ההקשחה לפי האות הראשונה נבדקה ונדחתה, כי היא מוותרת על 53 תיקונים נכונים כדי לחסוך 6 שגויים.</li>
+<li><strong>המדד מול הסוכן מעניש תיקונים נכונים</strong> בספרים שבהם הסוכן השאיר את הטעות. לדוגמה, ב-s01-b001 הסוכן השאיר 255 סוגריים הפוכים.</li>
+</ul>
+<h2>איפה הכול</h2>
+<ul>
+<li><strong>המעבדה:</strong> <code>C:\Users\User\a2-home\hb-lab</code>. ההעברה המפורטת: <code>HANDOFF-2026-12-11-hb-lab.md</code>, סעיפים 4ב-המשך 1–3.</li>
+<li><strong>היומנים:</strong></li>
+<li>הסבבים: <code>cycle\round&lt;N&gt;_driver.log</code></li>
+<li>החלפות: <code>cycle\replace.tsv</code></li>
+<li>מדדים: <code>metrics_prep.tsv</code>, <code>metrics_learn.tsv</code></li>
+<li><strong>גיבויים:</strong></li>
+<li><code>cycle\structure_v2.before_r11/r12/r13.py</code></li>
+<li><code>cycle\learned_rules.round10.json</code></li>
+<li><code>cycle\learned_rules.before_r12.json</code></li>
+<li><code>cycle\build_unproofed.before_r13.py</code></li>
+</ul></body></html>

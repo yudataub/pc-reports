@@ -16,10 +16,124 @@
    "title": "המשימות שרצות במחשב שלי",
    "description": "",
    "noindex": true
+  },
+  {
+   "path": "claude/06b873b2eb.html",
+   "title": "כללי פענוח OCR",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/1f7f1b4b51.html",
+   "title": "ספקות בסיווג – מיון הרב רימון",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/2d5a1ee210.html",
+   "title": "סוג השאלה – מיון הרב רימון",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/32462c1f14.html",
+   "title": "ניסוי תיקונים חדשים",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/335c936956.html",
+   "title": "ניסוח מחדש – מיון הרב רימון",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/34ad29c413.html",
+   "title": "כותרות לגוגל – לאישור",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/47267d6488.html",
+   "title": "דילוגים בסידור נועם - בדיקה",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/64cc9514ed.html",
+   "title": "סידור נועם מול סידור ספרד - בדיקה",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/7a00f08722.html",
+   "title": "הגהה – רנת יצחק תפילה - חול",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/8baae95465.html",
+   "title": "דוח מחשבי בית הספר",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/b73451f2bd.html",
+   "title": "הסוכן הלומד – בן מלך - חכמה ומוסר",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/c7c96242e5.html",
+   "title": "חמשת חומשי תורה - מה חסר תמונות",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/cfd4118644.html",
+   "title": "כותרים חדשים מספריא",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/d2a3d354be.html",
+   "title": "מי חיבר את הספר?",
+   "description": "משחק ספרי ישראל: מי חיבר את הכוזרי, את תורת הבית, את מסילת ישרים? כ־130 ספרים מהגאונים, מהראשונים ומהאחרונים.",
+   "noindex": true
+  },
+  {
+   "path": "claude/e03e9759cb.html",
+   "title": "לפני ואחרי הקריאה השנייה – תשובות לשואל שו״ת בד״ח שו״ע מהגאון האמיתי הנודע, מרבנן קשישא",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/f03feb15f8.html",
+   "title": "רעיונות להמשך - פענוח ספרי היברובוקס (14.12)",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/f5341b4128.html",
+   "title": "משימות המחשב",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/f88e201e85.html",
+   "title": "סיכום השבת - שכלול הספרים (12.12)",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/index.html",
+   "title": "הדוחות של Claude",
+   "description": "",
+   "noindex": true
   }
  ],
- "n_pages": 2,
+ "n_pages": 21,
  "lastmod": "2026-12-14",
- "source": "a3962edfa9ec953a6f33a37d1f2284d66b8aefb4",
+ "source": "31fac265ca86d5530a125af676e2f411eba7b4e1",
  "context": "dc93f74d588f8f25"
 }

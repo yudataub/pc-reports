@@ -1,0 +1,141 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כללי פענוח OCR</title>
+<style>
+:root{--bg:#fbf8f1;--fg:#222;--mut:#666;--acc:#7a1f2b;--box:#fff;--line:#ddd;--ok:#e6f4e6;--dyn:#fff4dc;--no:#fbe3e3}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--fg:#eee;--mut:#aaa;--acc:#e0a3ab;--box:#26231f;--line:#444;--ok:#1f3320;--dyn:#3a3020;--no:#3a2224}}
+body{background:var(--bg);color:var(--fg);font-family:"David Libre",David,"Frank Ruhl Libre",serif;line-height:1.75;margin:0;padding:16px}
+main{max-width:980px;margin:auto}
+h1{color:var(--acc);margin-bottom:4px}h2{color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:4px;margin-top:34px}h3{margin-bottom:4px}
+.sub{color:var(--mut)}
+table{border-collapse:collapse;width:100%;background:var(--box);font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:right}
+th{background:var(--line)}
+tr.a td:first-child{background:var(--ok)}tr.d td:first-child{background:var(--dyn)}tr.x td:first-child{background:var(--no)}
+code{background:var(--line);padding:0 4px;border-radius:3px;font-size:90%}
+.box{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}
+.legend span{display:inline-block;padding:2px 10px;border-radius:4px;margin-left:6px}
+@media (max-width:600px){table{font-size:13px}th,td{padding:4px}}
+</style>
+<meta property="og:title" content="כללי פענוח OCR">
+<meta property="og:description" content="כללי פענוח OCR">
+<meta property="og:image" content="https://www.kol-toda.co.il/pc-reports/og/sr-pc-reports-claude-06b873b2eb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kol-toda.co.il/pc-reports/claude/06b873b2eb.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="הקול החמישי – יהודה טאוב">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.kol-toda.co.il/a.js"></script>
+</head>
+<body><div style="font:14px Segoe UI,Arial;margin:10px 16px"><a href="index.html">← לכל הדוחות של Claude</a></div><main>
+<h1>כללי פענוח OCR – ספרי היברובוקס</h1>
+<p class="sub">סיכום כל הכללים, הסוכנים והלקחים – 11.12.2026. הכלים עצמם ב-<code>C:\sefaria-bot\hebrewbooks</code> (על הכונן J). מסמך פנימי.</p>
+
+<div class="box">
+<b>העיקרון:</b> שני סוגי כללים (רעיון המשתמש).
+<ul>
+<li><b>קבועים</b> – בטוחים בכל ספר (דיוק 96%+ על 10 ספרים שונים לפחות), פועלים תמיד.</li>
+<li><b>דינמיים</b> – מתאימים רק לסוג מסוים של ספר. כבויים כברירת מחדל; לכל ספר מודדים "אותות" (<code>book_signals.py</code>), וסוכן מחליט לפי הקטלוג (<code>rules_catalog.md</code>) אילו להדליק. ההחלטה נשמרת ב"פרופיל ספר" (<code>book_profiles\</code>).</li>
+<li>כל שינוי נמדד מול <b>סט עמודי הזהב</b> (36 עמודים, 14 ספרים, <code>gold_score.py</code>). ציון בסיס: 0.734.</li>
+</ul>
+<div class="legend">מקרא: <span style="background:var(--ok)">קבוע</span><span style="background:var(--dyn)">דינמי</span><span style="background:var(--no)">נדחה / כבוי</span></div>
+</div>
+
+<h2>1. פענוח שכבת הטקסט (structure.py – לפני 11.12)</h2>
+<table>
+<tr><th>כלל</th><th>מה מתקן</th><th>איך</th></tr>
+<tr class="a"><td>גופן שממפה אותיות לתווי בקרה</td><td>ם ן ך ף ץ ועוד שמופו ל-U+0001–001F (כולל טאב ושורה חדשה)</td><td><code>learn_font_maps</code>: לכל גופן ותו – האות שהופכת הכי הרבה מילים למוכרות; גם "רווח". רק תווי בקרה, לא לטיניות</td></tr>
+<tr class="a"><td>צופן החלפה</td><td>גופן שכל האותיות בו ממופות</td><td><code>solve_cipher</code>: התחלה לפי שכיחות ושיפור מול אוצר המילים</td></tr>
+<tr class="a"><td>מיפוי כללי לספר</td><td>גופן עם מעט מילים</td><td><code>GLOBAL_MAP</code> – מה שרוב הגופנים בספר הסכימו</td></tr>
+<tr class="a"><td>קידוד לטיני / מקינטוש</td><td>cp1255 שנקרא כ-Latin1, בסדר חזותי</td><td>תרגום + היפוך, גם אות בודדת בתוך שורה עברית</td></tr>
+<tr class="a"><td>עברית 7 ביט</td><td>`=א … z=ת</td><td>כל מילה הפוכה</td></tr>
+<tr class="a"><td>גופן Symbol</td><td>U+F020–F0FF</td><td>0xF000 + בית cp1255, הקטע הפוך</td></tr>
+<tr class="a"><td>אותיות סופיות חסרות</td><td>ספר בלי ם/ן/ך/ף/ץ</td><td><code>restore_finals</code> – רק כשהרבה מילים מתקנות את עצמן</td></tr>
+<tr class="a"><td>הדגשה מזויפת</td><td>מילה מודפסת 2–4 פעמים בהזזה</td><td>סינון כפילויות ב-<code>_spans</code></td></tr>
+<tr class="a"><td>כותרות</td><td>זיהוי ## / ###</td><td>גודל אות, הדגשה, גופן מוטמע שני בגודלו, "גופן כותרות" שתמיד לבד בשורה. שורה מודגשת = כותרת רק אם קצרה או גדולה</td></tr>
+<tr class="a"><td>כותרות רצות</td><td>הסרה</td><td>דמיון בין עמודים, מספר בתחילת/סוף שורה, מקום וגודל קבועים</td></tr>
+<tr class="a"><td>עמודי מפתח</td><td>סימון <code>@@מפתח@@</code></td><td>נקודות, "תוכן העניינים", כמה שורות "מאמר X … עמוד"</td></tr>
+</table>
+
+<h2>2. כללי פריסה שנוספו ב-11.12 (structure.py)</h2>
+<table>
+<tr><th>כלל</th><th>מה מתקן</th><th>איך</th><th>תוצאה</th></tr>
+<tr class="a"><td>אות קטנה באמצע = גוף</td><td>ציטוט / מראה מקום באות קטנה נזרק ל"הערות"</td><td>שורה באות קטנה שאחריה בא עוד גוף באותו טור = גוף; סוגריים שנסגרים באות קטנה = גוף</td><td>בן מלך: עמ׳ 48 רציף</td></tr>
+<tr class="d"><td>ספר בלי סימני הערה</td><td>כל ה"הערות" הן סופי משפטים</td><td>אם ≤15% מה"הערות" פותחות בסימן (מספר / אות+סוגר / כוכבית) – מחזירים לסוף הפסקה. עמוד שכולו אות קטנה – נשאר גוף העמוד</td><td>בן מלך חכמה ומוסר: 90 תיבות → 0</td></tr>
+<tr class="a"><td>טורים כשיש שורות ברוחב מלא</td><td>שני טורים שזורים שורה-שורה</td><td><code>gutter_rows</code>: פער עקבי באמצע העמוד ב-6+ שורות (35%+); רק כשהבדיקה הישנה נכשלת</td><td>מנחת שלמה עמ׳ 29 – תקין</td></tr>
+<tr class="a"><td>הערה לא הופכת לכותרת לפי גופן</td><td>הערה שלמה נכנסה לגוף כ"מודגשת"</td><td>שורת note לא הופכת ל-hb אלא אם קצרה</td><td>מנחת שלמה עמ׳ 30–31</td></tr>
+<tr class="a"><td>מפתח קטן בראש סימן</td><td>כל העמוד נחשב מפתח והכותרות נמחקו</td><td>שורות עם נקודות שהן &lt;40% מהעמוד (ו-12+ שורות אחרות) – רק הן מפתח, כל אחת פסקה בלי הנקודות</td><td>מנחת שלמה עמ׳ 46</td></tr>
+<tr class="a"><td>"א." לבד בשורה</td><td>מספר סעיף נזרק כזבל</td><td>מצטרף לפסקה / כותרת הבאה</td><td>"### א. הוסיף באיסור…"</td></tr>
+<tr class="a"><td>סמן עמוד מודבק</td><td>טקסט הודבק לשורת "עמוד N"</td><td>תוקן בשורש + הפרדה ב-21 ספרים</td><td>19 ספרים "פגועים" – היה מדידה שגויה</td></tr>
+</table>
+
+<h2>3. כללי אותיות ומילים (שולבו ב-structure.py, עם הגנות היועץ)</h2>
+<table>
+<tr><th>כלל</th><th>סוג</th><th>מה מתקן</th><th>הגנות / סיכונים</th><th>דיוק</th></tr>
+<tr class="a"><td>spaced_gershayim</td><td>קבוע</td><td><code>רמב " ם</code> → <code>רמב״ם</code> (276 אלף מקרים ב-70 ספרים)</td><td>קודם לכל כללי האותיות; כל כלל מדלג על מילה צמודה לגרשיים</td><td>95–98%</td></tr>
+<tr class="a"><td>final_tsadi</td><td>קבוע</td><td>"ץ" במקום "ין/ון": לענץ, אץ, כיץ, הגאץ (612 במנחת שלמה ב)</td><td>מילים אמיתיות: ארץ, קץ, חוץ, מיץ, מרץ; שמות: כץ, קוריץ, מוניץ; הפסוק "וכל אץ אך למחסור"; המץ=חמץ, כתפץ=כחפץ</td><td>59/60 על 13 ספרים</td></tr>
+<tr class="d"><td>span_word_order</td><td>דינמי</td><td>מילים קצרות צמודות בסדר חזותי ("לן אם"→"אם לן"); שורש של 137 ממצאי סדר ו-96 שורות הפוכות</td><td>לא הופכים span שכבר תקין ("גם כן"), או הפניה+מספר ("סי׳ ג׳"). אות: % spans מרובי מילים</td><td>~96% (112/119 שוחזרו)</td></tr>
+<tr class="d"><td>line_flip_strict</td><td>דינמי</td><td>היפוך שורה בודדת ב-decode הפך שורות תקינות</td><td>בספר "הפוך" לא הופכים שורה בודדת; אחרים – סף 4</td><td>—</td></tr>
+<tr class="d"><td>hyphen_runs</td><td>דינמי</td><td>קטעים הפוכים סביב מקף (PDF מ-Word): "…לעם- יציאת מצרים"</td><td>מירכאות כפולות לא זזות; נשארים מקפים מיותרים</td><td>~93%</td></tr>
+<tr class="d"><td>vz</td><td>דינמי</td><td>"וז" שנקרא ח/ת: חה→וזה, חחר→חוזר, פרחדור→פרוזדור</td><td>רק בספר עם 5+ "חה"</td><td>58/60</td></tr>
+<tr class="d"><td>confusion</td><td>דינמי</td><td>אות אחת מזוג מבולבל: ר↔ד, ב↔כ, ג→נ/ב, ס↔ם, ה/ח/ת</td><td>REAL_CONF, "חמן" לא הופך ל"המן"; מילה שחוזרת בספר ובמילון מוגנת (אלא אם מועמד שכיח פי 1000)</td><td>95% – מתחת לרף קבוע</td></tr>
+<tr class="d"><td>bold_meaningless</td><td>דינמי</td><td>ספר שמודגש כולו (32 ספרים מעל 60%)</td><td>סף 0.7; בהר צבי אבדו גם כותרות אמיתיות</td><td>מנחת שלמה ב: כותרות 820→226</td></tr>
+<tr class="d"><td>nun_tsadi</td><td>דינמי</td><td>ן במקום ץ: חמן→חמץ, בארן→בארץ (~3,400)</td><td>מחמן=מזומן, הקון=תיקון</td><td>~84%</td></tr>
+<tr class="x"><td>gematria_samekh</td><td>כבוי</td><td>כ״ס→כ״ו</td><td>75% מהשינויים היו ראשי תיבות (סכ״ס, הרי״ס)</td><td>~25%</td></tr>
+<tr class="x"><td>איזון סוגריים</td><td>נדחה</td><td>סוגריים הפוכים</td><td>כמחצית שגויים – נשאר לסוכן ולעיצוב (flip_pairs)</td><td>~85%</td></tr>
+<tr class="x"><td>חיבור אותיות מרווחות</td><td>נדחה</td><td>"חו ש בד"</td><td>3 מתוך 6 שגויים ("ל ה ^"=להציל) – נשאר לסוכן</td><td>~65%</td></tr>
+</table>
+<p><b>מילון שכיחויות:</b> <code>wordfreq_full.txt</code> – 1.49 מיליון צורות מכל המאגר הנקי (לא מדגם; <code>vocab.txt</code> הישן מכיל זבל OCR כמו "אץ", "חה").</p>
+
+<h2>4. כללי פריסה מיועץ הפריסה (נכתבו, עוד לא שולבו – המדידה נקטעה)</h2>
+<table>
+<tr><th>כלל</th><th>סוג</th><th>מה מתקן</th><th>איך</th></tr>
+<tr class="a"><td>rh_geom</td><td>קבוע</td><td>כותרת רצה משובשת / גדולה / בשתי שורות – החולשה הגדולה בכותרות (חצי מהכותרות מזויפות)</td><td>לפי מיקום: גוש 1–2 שורות עליונות עם רווח מתחת, באותו גובה ב-30%+ מהעמודים; כל מה שמעל קו מצויר חוזר; מספר עמוד לבד בתחתית</td></tr>
+<tr class="a"><td>notes_geom</td><td>קבוע</td><td>שורות מכתב / תקציר באות קטנה שנזרקו להערות</td><td>הערה = אות קטנה מתחת לשורת הגוף האחרונה בטור + רווח / סימן הערה / קו מפריד. כל אות קטנה אחרת = גוף</td></tr>
+<tr class="d"><td>para</td><td>דינמי</td><td>"שורה = פסקה" בשו"ת (הזחה תלויה)</td><td>לומד לכל ספר סגנון הזחה (רגילה / תלויה / בלי) מול קצה טור מקומי</td></tr>
+<tr class="a"><td>sig</td><td>קבוע</td><td>תאריך, נמען, אחדשה״ט, חתימה שהתחברו לכותרת</td><td>שורה קצרה בתבנית מכתב = פסקה משלה, לא כותרת ולא הערה</td></tr>
+<tr class="d"><td>iso_head</td><td>דינמי</td><td>כותרות בגודל הגוף בלי הדגשה</td><td>שורה קצרה צמודה לימין בין סוף פסקה לפסקה מוזחת. מעשה איש: זיהוי כותרות 0.20→0.93</td></tr>
+<tr class="d"><td>center_head</td><td>דינמי</td><td>כותרות ממורכזות (ספר מודגש כולו)</td><td>ממורכזת קצרה עם רווח + גוף אחריה; מספר סימן לבד ("נז") נפרד; שתי ממורכזות בלי מספר = סיום/שיר</td></tr>
+</table>
+<p>לא אפשרי מהמיקום: סימני הערה מוגבהים (0–7 בספר בשכבת הטקסט) – רק סוכן שרואה את התמונה. שלושה טורים (הסכמות) – צריך חיתוך XY, לא מומש.</p>
+
+<h2>5. שכבת הסוכנים (לכל ספר)</h2>
+<table>
+<tr><th>שלב</th><th>מה עושה</th><th>הערות</th></tr>
+<tr class="a"><td>הסוכן הלומד (<code>reader_run.py</code>)</td><td>קורא 5 עמודים ברצף + תמונות הדפים, מוצא מה לא מובן ובודק בתמונה. גם: חלוקה לפסקאות של 4–6 שורות וכותרות עזר <code>####</code> (בלי לשנות מילה של המחבר)</td><td>תפס 71/76 מתיקוני בוט ההגהה + כל בעיות המבנה, לכן החליף אותו. עד 5 במקביל. ~5–7 ממצאים לעמוד בבן מלך</td></tr>
+<tr class="a"><td>מילים שלא קיימות (<code>unknown_words.py</code>)</td><td>פייתון מוצא מילים שלא קיימות (מול wordfreq_full), חותך תמונת שורה; הסוכן רואה רק אותן, 30 בקריאה</td><td>מנחת שלמה: 70 תיקונים, ~95%; בן מלך: 0 (נקי). מוגנים: ראשי תיבות, שמות, מילים שחוזרות בספר</td></tr>
+<tr class="d"><td>שיטת הספר מ-5 עמודים (לבנות)</td><td>מממצאי 10 העמודים הראשונים לומדים דפוסים של הספר (איך נראית ץ, איך הוחלפו גרשיים), בודקים על כל הספר, ומריצים מכנית</td><td>רעיון המשתמש – חוסך קריאות לסוכן</td></tr>
+<tr class="d"><td>סוכן פרופיל לספר (לבנות)</td><td>קורא את האותות + הקטלוג + כמה תמונות, ובוחר כללים דינמיים</td><td>כלל שהזיק – נכבה ונרשם בקטלוג</td></tr>
+</table>
+
+<h2>6. לקחים – מה לא לעשות</h2>
+<ul>
+<li>לא ללמוד מיפוי על אותיות לטיניות/מקינטוש (קלקל 40 ספרים). לא <code>split()</code>/<code>strip()</code> רגילים – תווי בקרה הם אותיות.</li>
+<li>אחרי כל שינוי ב-structure.py: ריצה לכל הספרים לתיקייה נפרדת (<code>struct_rerun.py</code>) והשוואה; מחליפים רק ספר שלא איבד מילים מוכרות/מילים; ועמודי הזהב לפני/אחרי.</li>
+<li>כלל שנראה 100% על ספר אחד יכול להיות 25% על 325 ספרים – תמיד יועץ בלתי תלוי ומדגם רחב.</li>
+<li>מילה נדירה במדגם ≠ שגיאה (מרץ, פחית, טינה). מילון מכל המאגר + מילה שחוזרת בספר מוגנת.</li>
+<li>ממצאי הסוכן: ההחלה מחפשת גם בעמודים סמוכים ובהתאמה גמישה (** ורווחים), ולא שני ממצאים חופפים. כתיבה אטומית (קובץ זמני ואז החלפה) – הפסקה באמצע השאירה פעם קובץ ריק.</li>
+<li>להראות למשתמש רק עותק מעוצב שבו בירוק מה שהשלב החדש שינה, לא דפי "לפני ואחרי" גולמיים.</li>
+<li>ספרים שקיימים בטקסט טוב באוצריא/ספריא – לא מעצבים ולא מגיהים (14 ספרים במוסר).</li>
+<li>הקוד על כונן חיצוני בלי גיבוי = סיכון: לגבות ל-C ול-git.</li>
+</ul>
+
+<h2>7. הקבצים</h2>
+<table>
+<tr><th>קובץ</th><th>תפקיד</th></tr>
+<tr><td><code>structure.py</code></td><td>פענוח וסידור מה-PDF; <code>RULES</code>, פרופיל לספר, <code>STRUCT_RULES</code> ל-A/B</td></tr>
+<tr><td><code>rules_catalog.md / .json</code></td><td>קטלוג הכללים: סוג, אותות, בדיקה, סיכונים, דיוק</td></tr>
+<tr><td><code>book_signals.py</code></td><td>מדידת אותות לספר → <code>book_profiles\&lt;key&gt;.signals.json</code></td></tr>
+<tr><td><code>rules_candidates.py / rules_eval.py / rules_validate.py</code></td><td>הכללים כפונקציות, מדידה, A/B</td></tr>
+<tr><td><code>rules_review.md / reader_patterns_report.md</code></td><td>ביקורת היועץ, ניתוח ממצאי הסוכן</td></tr>
+<tr><td><code>layout_candidates.py / layout_eval.py</code></td><td>כללי הפריסה (עוד לא שולבו)</td></tr>
+<tr><td><code>gold\ / gold_score.py</code></td><td>36 עמודי זהב וציון</td></tr>
+<tr><td><code>reader_run.py / reader_prompt.md / unknown_words.py / pipeline.py</code></td><td>הסוכנים והצינור לסדרה</td></tr>
+<tr><td><code>struct_book_v2.py</code></td><td>העיצוב החדש (ספר כאתר) – עוד לא מוזג</td></tr>
+<tr><td><code>IDEAS-shared.md / HANDOFF-2026-12-10-designed-books.md</code></td><td>תיאום ומסמך המשך</td></tr>
+</table>
+</main></body></html>
