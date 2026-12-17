@@ -66,6 +66,12 @@
    "noindex": true
   },
   {
+   "path": "claude/50aac65e05.html",
+   "title": "deep-research-report",
+   "description": "",
+   "noindex": true
+  },
+  {
    "path": "claude/64cc9514ed.html",
    "title": "סידור נועם מול סידור ספרד - בדיקה",
    "description": "",
@@ -86,6 +92,12 @@
   {
    "path": "claude/af7c617e27.html",
    "title": "תמונות מסומנות לבדיקה 7.12",
+   "description": "",
+   "noindex": true
+  },
+  {
+   "path": "claude/b5b4fc1286.html",
+   "title": "ניסוי העשרה",
    "description": "",
    "noindex": true
   },
@@ -156,8 +168,8 @@
    "noindex": true
   }
  ],
- "n_pages": 25,
- "lastmod": "2026-12-16",
- "source": "bc93be475997e5b541b776a0dfab90b895b0775a",
+ "n_pages": 27,
+ "lastmod": "2026-12-17",
+ "source": "9ca7dc7d9d149b4d5a9d9b2e223e2403f4b1f4d2",
  "context": "e3d560150aab9532"
 }
