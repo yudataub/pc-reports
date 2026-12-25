@@ -66,6 +66,12 @@
    "noindex": true
   },
   {
+   "path": "claude/4d2dd0bc5d.html",
+   "title": "בדיקה: מצוות הארץ, שיעורים 21–33",
+   "description": "",
+   "noindex": true
+  },
+  {
    "path": "claude/50aac65e05.html",
    "title": "deep-research-report",
    "description": "",
@@ -74,12 +80,6 @@
   {
    "path": "claude/64cc9514ed.html",
    "title": "סידור נועם מול סידור ספרד - בדיקה",
-   "description": "",
-   "noindex": true
-  },
-  {
-   "path": "claude/7174421752.html",
-   "title": "בדיקה – סדרת ארץ 21–24",
    "description": "",
    "noindex": true
   },
@@ -175,7 +175,7 @@
   }
  ],
  "n_pages": 28,
- "lastmod": "2026-12-24",
- "source": "ede6408d45f22d11c10683adeec32f170428c383",
- "context": "e3d560150aab9532"
+ "lastmod": "2026-12-25",
+ "source": "8fe5d5039afdb44d81e4eab42b6acbddc8cb3975",
+ "context": "62f1915503d5a859"
 }
